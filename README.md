@@ -70,6 +70,37 @@ O `APP_URL` deve ser o endereço público da API, sem `/api` no final.
 
 A senha administrativa deve ser definida antes de rodar os seeders e precisa ter pelo menos 12 caracteres. Não utilize os valores de exemplo como senhas reais.
 
+### Configuração do acesso ao painel administrativo
+
+Antes de executar os seeders, é necessário definir
+as credenciais de acesso ao painel administrativo.
+
+Abra o arquivo `.env` e localize as seguintes variáveis:
+
+```dotenv
+ADMIN_NAME="Administrador"
+ADMIN_USER=admin
+ADMIN_PASSWORD=
+```
+
+Preencha `ADMIN_PASSWORD` com uma senha de sua escolha,
+contendo pelo menos 12 caracteres.
+
+Essas serão as credenciais utilizadas para acessar
+o painel administrativo.
+
+Após configurar as credenciais, execute:
+
+```bash
+php artisan migrate --seed --force
+```
+
+O administrador será criado automaticamente pelo
+AdminSeeder, junto com os demais conteúdos do site.
+
+Não é necessário cadastrar o usuário manualmente
+no banco de dados.
+
 ## 4. Instalar as dependências e preparar o banco
 
 ```bash
