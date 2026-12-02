@@ -1,0 +1,8 @@
+*
+!.gitignore
+
+!/imprensa/
+!/imprensa/**
+
+!/parcerias/
+!/parcerias/**
